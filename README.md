@@ -4,9 +4,21 @@
 
 > 原則：可追溯 > 看起來精確；敏感度 > 單一答案；判斷 > 打勾。
 
-An agent skill for statistical rigor: uncertainty- and sensitivity-first checks on missing data, multiple comparisons, confidence-interval interpretation, data leakage, and data-engineering pitfalls, before any number is reported.
+## English summary
 
-版本：2026-12-23（洩漏規則擴充、模型診斷）
+An agent skill for statistical rigor: uncertainty- and sensitivity-first checks before any number is reported — metric definitions, data freshness, missing-data triage (no MAR/MNAR "diagnosis" from observed data alone), endpoint-rate vs regression-slope, extrapolation bounds, Simpson's paradox, data leakage (preprocessing parameters estimated on full data, oversampling before CV, same subject across train/test), correlation vs causation, confidence intervals without dichotomizing, multiple comparisons (Holm / BH / BY), base rates, and model diagnostics. Risk-tiered routing keeps light queries light; confirmatory or external analysis gets the full MUST set.
+
+Install (Claude Code, personal level):
+
+```bash
+mkdir -p ~/.claude/skills/data-analysis-rigor
+curl -o ~/.claude/skills/data-analysis-rigor/SKILL.md \
+  https://raw.githubusercontent.com/e7881129rain/data-analysis-rigor/main/SKILL.md
+```
+
+Note: rule logic (conditions, negation, precedence) is written in English; context and examples are in Traditional Chinese. Full documentation below is in Chinese.
+
+版本：2026-12-23（洩漏規則擴充、模型診斷、邏輯句英文化）
 
 ## 何時調用
 
