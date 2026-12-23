@@ -4,17 +4,21 @@
 
 > 原則：可追溯 > 看起來精確；敏感度 > 單一答案；判斷 > 打勾。
 
+An agent skill for statistical rigor: uncertainty- and sensitivity-first checks on missing data, multiple comparisons, confidence-interval interpretation, data leakage, and data-engineering pitfalls, before any number is reported.
+
+版本：2026-12-23（洩漏規則擴充、模型診斷）
+
 ## 何時調用
 
 | 調用 | 不調用 |
-|---|---|
+| --- | --- |
 | 產出統計數字、圖表、迴歸、預估、校準、分析報告 | 純事實查詢 |
 | 需要對外或確認性的分析結論 | 無統計推論的日常對話 |
 
 ## 風險分級路由
 
 | 等級 | 情境 | 檢查範圍 |
-|---|---|---|
+| --- | --- | --- |
 | 輕量 | 日常查詢 | 只查定義與新鮮度 |
 | 一般 | 內部分析 | 加計算與呈現 |
 | 完整 | 確認性／對外 | 全套 MUST |
@@ -24,8 +28,8 @@
 ## 規則涵蓋範圍
 
 - **定義與資料**：指標定義、新鮮度、資料工程檢查（粒度、主鍵、JOIN 基數、血緣）、缺值分流、異常值、抽樣偏差、可重現性
-- **計算**：速率／平均／斜率區分、外推合理性、窗長、Simpson's paradox、時間序列與 leakage
-- **推論**：相關 vs 因果、不確定性、分析數量、CI／效果量、多重比較、基準率
+- **計算**：速率／平均／斜率區分、外推合理性、窗長、Simpson's paradox、時間序列與資料洩漏（前處理參數全資料估計、過採樣後交叉驗證、同一個體跨集）
+- **推論**：相關 vs 因果、不確定性、分析數量、CI／效果量、多重比較、基準率、模型假設與診斷（殘差、影響點、過度配適）
 - **呈現**：圖表軸、來源與時間、敏感度
 
 ## 設計取捨（與常見做法不同之處）
@@ -39,22 +43,22 @@
 
 ## 安裝
 
-將 `data-analysis-rigor/` 資料夾放入你的 Agent 平台的 skills 目錄。以 Claude Code 為例（個人層級）：
+將 `SKILL.md` 放入你的 Agent 平台的 skills 目錄。以 Claude Code 為例（個人層級）：
 
 ```bash
-git clone https://github.com/e7881129rain/data-analysis-rigor.git
-mkdir -p ~/.claude/skills
-cp -r data-analysis-rigor ~/.claude/skills/
+mkdir -p ~/.claude/skills/data-analysis-rigor
+curl -o ~/.claude/skills/data-analysis-rigor/SKILL.md \
+  https://raw.githubusercontent.com/e7881129rain/data-analysis-rigor/main/SKILL.md
 ```
 
-其他平台的路徑與載入方式依各平台文件而定。
+更新時重跑同一指令即可（只覆蓋 SKILL.md，不帶入 repo 的 .git 與 docs）。其他平台的路徑與載入方式依各平台文件而定。
 
 ## 已知限制
 
 - **尚未做量化效果評估。** 目前的驗收是人工審查，沒有「有／無此 skill」的對照實驗。
 - 規則數量與模型遵守率的關係，目前只有間接證據（見 `docs/evidence.md`），且來自與統計審查不同的任務。
 - 完成標準仍為勾選式清單；模型自行勾選不等於實際執行。
-- 缺少項目：模型假設與驗證（殘差診斷、過度配適）、事前檢定力／樣本數規劃。
+- 缺少項目：事前檢定力／樣本數規劃。
 
 ## 建議的驗證方法
 
